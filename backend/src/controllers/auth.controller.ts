@@ -20,6 +20,56 @@ const generateToken = (id: any): string => {
 export const login = async (req: Request, res: Response): Promise<any> => {
   try {
     const { email, password } = req.body;
+
+    // When admin credentials are configured, the environment is the source of
+    // truth. Keep the admin record in MongoDB in sync so existing JWT
+    // authorization continues to work across the API.
+    const configuredAdminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+    const configuredAdminPassword = process.env.ADMIN_PASSWORD;
+    const hasConfiguredAdmin = Boolean(configuredAdminEmail || configuredAdminPassword);
+
+    if (hasConfiguredAdmin && (!configuredAdminEmail || !configuredAdminPassword)) {
+      logger.error("ADMIN_EMAIL and ADMIN_PASSWORD must both be configured");
+      return res.status(500).json({ message: "Admin authentication is not configured correctly" });
+    }
+
+    if (configuredAdminEmail && configuredAdminPassword) {
+      if (String(email).trim().toLowerCase() !== configuredAdminEmail || password !== configuredAdminPassword) {
+        return res.status(401).json({ message: "Invalid credentials" });
+      }
+
+      let user = await User.findOne({ email: configuredAdminEmail }).select("+password");
+      if (!user) {
+        user = await User.create({
+          name: process.env.ADMIN_NAME?.trim() || "Admin",
+          email: configuredAdminEmail,
+          password: configuredAdminPassword,
+          role: "admin",
+        });
+      } else {
+        let changed = false;
+        if (user.password !== configuredAdminPassword && !(await user.comparePassword(configuredAdminPassword))) {
+          user.password = configuredAdminPassword;
+          changed = true;
+        }
+        if (user.role !== "admin") {
+          user.role = "admin";
+          changed = true;
+        }
+        if (!user.isActive) {
+          user.isActive = true;
+          changed = true;
+        }
+        if (changed) await user.save();
+      }
+
+      user.lastLogin = new Date();
+      await user.save();
+      return res.json({
+        success: true,
+        data: { _id: user._id, name: user.name, email: user.email, token: generateToken(user._id) },
+      });
+    }
     
     // User dhundna aur password select karna
     const user = await User.findOne({ email }).select("+password");
