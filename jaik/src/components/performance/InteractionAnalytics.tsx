@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const GA_ID = "G-B99PTB12R1";
+const GA_ID = "G-CHK0NSG593";
 
 declare global {
   interface Window {

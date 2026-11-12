@@ -662,6 +662,24 @@ const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               </div>
             </div>
           </div>
+          <nav aria-label="Admin quick navigation" className="flex items-center gap-2 overflow-x-auto border-t border-gray-100 px-5 py-2 sm:px-6">
+            {[
+              { label: "Overview", href: "/admin/dashboard" },
+              { label: "Enquiries", href: "/admin/dashboard/contact-us" },
+              { label: "Blogs", href: "/admin/dashboard/blogs" },
+              { label: "Website sections", href: "/admin/dashboard/website-sections/navbar" },
+              { label: "Careers", href: "/admin/dashboard/careers" },
+              { label: "Settings", href: "/admin/dashboard/settings" },
+            ].map(({ label, href }) => {
+              const active = pathname === href || (href !== "/admin/dashboard" && pathname.startsWith(`${href}/`));
+              return (
+                <Link key={href} href={href} aria-current={active ? "page" : undefined}
+                  className={`shrink-0 rounded-lg px-3 py-2 text-sm font-medium transition ${active ? "bg-red-50 text-red-700" : "text-gray-500 hover:bg-gray-50 hover:text-gray-900"}`}>
+                  {label}
+                </Link>
+              );
+            })}
+          </nav>
         </header>
 
         <main className="flex-1 overflow-y-auto p-6 bg-gray-50">

@@ -1,12 +1,15 @@
 import dotenv from "dotenv";
-dotenv.config();
+import path from "path";
+
+// Resolve the backend env file even when the process starts from the repo root.
+dotenv.config({ path: path.resolve(__dirname, "../.env") });
+
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 import compression from "compression";
 import rateLimit from "express-rate-limit";
-import path from "path";
 import fs from "fs";
 import multer from "multer";
 import { connectDB } from "./config/database";
@@ -41,6 +44,7 @@ import navbarRoutes from "./routes/navbar.routes";
 import aboutRoutes from "./routes/about.routes";
 import externalWebsiteLeadRoutes from "./routes/externalWebsiteLead.routes";
 import trashRoutes from "./routes/trash.routes";
+
 const app = express();
 app.set("trust proxy", 1);
 const PORT = process.env.PORT || 5002;

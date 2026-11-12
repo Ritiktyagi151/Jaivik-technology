@@ -10,6 +10,7 @@ pnpm-debug.log*
 .env.*          # ignore .env.production, .env.local, etc.
 .env.local
 .local
+.env.example
 
 # Build / output
 dist/

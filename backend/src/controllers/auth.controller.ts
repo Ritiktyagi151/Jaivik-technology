@@ -3,6 +3,7 @@ import jwt, { SignOptions } from "jsonwebtoken"; // SignOptions import kiya type
 import { User } from "../models/user.model";
 import logger from "../utils/logger";
 import nodemailer from "nodemailer";
+import { getAdminCredentialVersion } from "../utils/adminCredentialVersion";
 
 // JWT Token generate karne ka helper
 const generateToken = (id: any): string => {
@@ -13,7 +14,12 @@ const generateToken = (id: any): string => {
     expiresIn: (process.env.JWT_EXPIRES_IN as any) || "7d",
   };
 
-  return jwt.sign({ id: id.toString() }, secret, options);
+  const credentialVersion = getAdminCredentialVersion();
+  return jwt.sign(
+    { id: id.toString(), ...(credentialVersion ? { credentialVersion } : {}) },
+    secret,
+    options
+  );
 };
 
 // --- LOGIN ---
