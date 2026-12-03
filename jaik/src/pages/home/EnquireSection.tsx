@@ -98,7 +98,7 @@ const EnquireSection = () => {
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-4 [&>*]:min-w-0">
               <div className="input-contain col-span-2 sm:col-span-1">
                 <input type="text" name="fname" value={formData.fname} onChange={handleChange} placeholder=" " required />
                 <label className="placeholder-text">FULL NAME</label>
@@ -107,19 +107,19 @@ const EnquireSection = () => {
                 <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder=" " required />
                 <label className="placeholder-text">EMAIL</label>
               </div>
-              <div className="input-contain col-span-1">
+              <div className="input-contain col-span-2 sm:col-span-1">
                 <input type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder=" " required />
                 <label className="placeholder-text">PHONE</label>
               </div>
-              <div className="input-contain col-span-1">
+              <div className="input-contain col-span-2 sm:col-span-1">
                 <input type="text" name="company" value={formData.company} onChange={handleChange} placeholder=" " required />
                 <label className="placeholder-text">COMPANY</label>
               </div>
-              <div className="input-contain col-span-1">
+              <div className="input-contain col-span-2 sm:col-span-1">
                 <input type="date" name="preferredDate" value={formData.preferredDate} onChange={handleChange} min={today} required />
                 <label className="placeholder-text">DATE</label>
               </div>
-              <div className="input-contain col-span-1">
+              <div className="input-contain col-span-2 sm:col-span-1">
                 <input type="time" name="preferredTime" value={formData.preferredTime} onChange={handleChange} required />
                 <label className="placeholder-text">TIME</label>
               </div>

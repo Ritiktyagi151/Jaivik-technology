@@ -16,7 +16,7 @@ import { cachedGet } from "@/lib/clientApiCache";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
 const API_URL = `${API_BASE}/footer`;
-const FOOTER_EMAIL = "";
+const FOOTER_EMAIL = "info@jaiviktechnology.com";
 
 type Office = {
   address: string;
@@ -191,7 +191,7 @@ const Footer = () => {
             ))}
             <li className="flex items-center gap-2 mt-2">
               <FaEnvelopeOpenText className="text-main-red" />
-              <a href={`mailto:${FOOTER_EMAIL}`} className="text-main-gray hover:underline">
+              <a href={`mailto:${FOOTER_EMAIL}`} className="min-w-0 break-all text-main-gray hover:underline">
                 {FOOTER_EMAIL}
               </a>
             </li>
@@ -286,7 +286,7 @@ const Footer = () => {
             ))}
             <li className="flex items-center gap-2 mt-2">
               <FaEnvelopeOpenText className="text-main-red" />
-              <a href={`mailto:${FOOTER_EMAIL}`} className="text-main-gray hover:underline">
+              <a href={`mailto:${FOOTER_EMAIL}`} className="min-w-0 break-all text-main-gray hover:underline">
                 {FOOTER_EMAIL}
               </a>
             </li>

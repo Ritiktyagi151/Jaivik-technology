@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const DESKTOP_VIDEO =
   "/videos/jaivik-destop.mp4";
@@ -27,6 +27,8 @@ const shouldSkipAutoplay = () => {
 
 const HeroVideo = () => {
   const [canLoadVideo, setCanLoadVideo] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoAspectRatio, setVideoAspectRatio] = useState("867 / 522");
 
   useEffect(() => {
     if (shouldSkipAutoplay()) return;
@@ -35,15 +37,42 @@ const HeroVideo = () => {
     setCanLoadVideo(true);
   }, []);
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    let isVisible = true;
+    const updatePlayback = () => {
+      if (isVisible && !document.hidden) {
+        void video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      updatePlayback();
+    });
+    observer.observe(video);
+    document.addEventListener("visibilitychange", updatePlayback);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", updatePlayback);
+    };
+  }, [canLoadVideo]);
+
   return (
-    <div className="relative aspect-video w-full overflow-hidden bg-black lg:aspect-[16/8.5] lg:rounded-lg lg:shadow-lg">
+    <div
+      className="relative w-full overflow-hidden bg-black lg:rounded-lg lg:shadow-lg"
+      style={{ aspectRatio: videoAspectRatio }}
+    >
       <div className="absolute inset-0 grid place-items-center bg-black">
         <img
           src={POSTER_IMAGE}
           alt="Jaivik Technology"
           width={867}
           height={522}
-          className="h-full w-full object-fill"
+          className="h-full w-full object-contain"
           decoding="async"
           fetchPriority="high"
         />
@@ -60,13 +89,20 @@ const HeroVideo = () => {
 
       {canLoadVideo && (
         <video
+          ref={videoRef}
+          onLoadedMetadata={(event) => {
+            const { videoWidth, videoHeight } = event.currentTarget;
+            if (videoWidth && videoHeight) {
+              setVideoAspectRatio(`${videoWidth} / ${videoHeight}`);
+            }
+          }}
           autoPlay
           muted
           playsInline
           loop
-          preload="auto"
+          preload="metadata"
           poster={POSTER_IMAGE}
-          className="absolute inset-0 h-full w-full cursor-pointer object-cover transition-transform duration-300 group-hover:scale-[1.01]"
+          className="absolute inset-0 h-full w-full cursor-pointer object-contain"
         >
           <source src={MOBILE_VIDEO} type="video/mp4" media="(max-width: 768px)" />
           <source src={DESKTOP_VIDEO} type="video/mp4" media="(min-width: 769px)" />

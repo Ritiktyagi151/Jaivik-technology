@@ -46,8 +46,8 @@ const ContactUs: React.FC = () => {
                 <div className="rounded-full w-8 h-8 flex justify-center items-center text-white bg-neutral-950">
                   <FaEnvelope size={16} />
                 </div>
-                <a href="#" className="text-white">
-                  
+                <a href="mailto:info@jaiviktechnology.com" className="text-white break-all">
+                  info@jaiviktechnology.com
                 </a>
               </div>
               <div className="flex items-center gap-3 bg-red-600 py-3 px-4">

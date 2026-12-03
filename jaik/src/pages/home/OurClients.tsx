@@ -71,6 +71,10 @@ const OurClients: React.FC = () => {
                 // ✅ Logo URL logic same as Dashboard
                 src={client.logo?.startsWith('http') ? client.logo : `${MEDIA_BASE}${client.logo}`}
                 alt={client.name}
+                loading="lazy"
+                decoding="async"
+                width={150}
+                height={80}
                 className="w-[150px] border border-[#808080] bg-gray-500 rounded-md h-[80px] object-contain p-2"
               />
             </a>

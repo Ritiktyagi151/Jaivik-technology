@@ -9,7 +9,7 @@ import axios from "axios";
 // Environment Variable for API
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
 const API_URL = `${API_BASE}/footer`;
-const FOOTER_EMAIL = "";
+const FOOTER_EMAIL = "info@jaiviktechnology.com";
 
 type Office = {
   label: string;

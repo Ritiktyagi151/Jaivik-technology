@@ -77,10 +77,10 @@ const Career: React.FC = () => {
             <p className="text-white">
               Submit your resume and cover letter to{" "}
               <a
-                href="mailto:"
+                href="mailto:info@jaiviktechnology.com"
                 className="font-bold text-main-red"
               >
-                
+                info@jaiviktechnology.com
               </a>{" "}
               or apply directly via our website.
             </p>

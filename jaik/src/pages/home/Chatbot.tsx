@@ -35,7 +35,7 @@ type LeadFormData = {
 // ─── Constants ───────────────────────────────────────────────────────────────
 
 const PHONE_NUMBER = "918874882735";
-const EMAIL_ADDRESS = "";
+const EMAIL_ADDRESS = "info@jaiviktechnology.com";
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
 
 // ─── Language Detection ───────────────────────────────────────────────────────
@@ -546,10 +546,10 @@ const Chatbot: React.FC = () => {
   return (
     <>
       {isOpen && (
-        <div className="fixed bottom-32 right-4 z-[9999] flex h-[78vh] w-[calc(100vw-2rem)] max-w-[400px] flex-col overflow-hidden rounded-[28px] border border-white/15 bg-[#0b1120] text-white shadow-[0_30px_80px_rgba(0,0,0,0.55)] md:right-6 md:w-[400px]">
+        <div className="fixed bottom-32 right-4 z-[9999] flex h-[78vh] max-h-[calc(100dvh-9rem)] w-[calc(100vw-2rem)] max-w-[400px] flex-col overflow-hidden rounded-[28px] border border-white/15 bg-[#0b1120] text-white shadow-[0_30px_80px_rgba(0,0,0,0.55)] md:right-6 md:w-[400px]">
 
           {/* ── Header ── */}
-          <div className="bg-gradient-to-r from-[#f97316] via-[#ef4444] to-[#1d4ed8] px-5 py-4">
+          <div className="shrink-0 bg-gradient-to-r from-[#f97316] via-[#ef4444] to-[#1d4ed8] px-5 py-4">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 {canGoBack && (
@@ -578,7 +578,7 @@ const Chatbot: React.FC = () => {
           </div>
 
           {/* ── Messages + Options ── */}
-          <div className="flex-1 overflow-y-auto bg-[radial-gradient(circle_at_top,#172554_0%,#0b1120_58%,#050816_100%)] px-4 py-4 space-y-3">
+          <div className="min-h-0 flex-1 overflow-y-auto bg-[radial-gradient(circle_at_top,#172554_0%,#0b1120_58%,#050816_100%)] px-4 py-4 space-y-3">
 
             {messages.map((msg) => (
               <div key={msg.id}

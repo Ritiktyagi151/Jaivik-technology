@@ -42,7 +42,7 @@ const FooterSchema = new Schema<FooterDoc>(
     },
     contacts: {
       offices: [OfficeSchema],
-      email: { type: String, default: "" },
+      email: { type: String, default: "info@jaiviktechnology.com" },
       phones: [String],
     },
     copyright: {

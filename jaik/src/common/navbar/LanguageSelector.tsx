@@ -208,7 +208,7 @@ const LanguageSelector = () => {
 
       <button
         onClick={() => setOpen((prev) => !prev)}
-        className="flex items-center gap-2 whitespace-nowrap rounded-md bg-red-600 px-2.5 py-2 text-sm text-white shadow transition hover:bg-black xl:px-4"
+        className="flex items-center gap-2 whitespace-nowrap rounded-md hover:bg-red-600 px-2.5 py-2 text-sm text-white shadow transition bg-black xl:px-4"
       >
         <img
           src={getFlagUrl(selected.code)}

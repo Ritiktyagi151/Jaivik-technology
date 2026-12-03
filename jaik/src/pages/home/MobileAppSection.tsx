@@ -24,7 +24,7 @@ const MobileAppSection: React.FC = () => {
   const animationRefReverse = useRef<number | undefined>(undefined);
   const [isMobile, setIsMobile] = useState<boolean>(false);
   const sectionRef = useRef<HTMLElement | null>(null);
-  const [isVisible, setIsVisible] = useState<boolean>(true);
+  const [isVisible, setIsVisible] = useState<boolean>(false);
 
   // Mobile App Features
   const appFeatures: AppFeature[] = [
@@ -58,19 +58,19 @@ const MobileAppSection: React.FC = () => {
   const appScreens1: AppScreen[] = [
     {
       id: 1,
-      url: "",
+      url: "/home/exercise-tracker-smartphone-interface.avif",
     },
     {
       id: 2,
-      url: "",
+      url: "/home/gradient-dark-mode-app-template.avif",
     },
     {
       id: 3,
-      url: "",
+      url: "/home/gradient-ui-ux-elements.avif",
     },
     {
       id: 4,
-      url: "",
+      url: "/home/set-mobile-screens-with-ui-applications-including-music-player-photos.avif",
     },
   ];
 
@@ -78,19 +78,19 @@ const MobileAppSection: React.FC = () => {
   const appScreens2: AppScreen[] = [
     {
       id: 5,
-      url: "",
+      url: "/home/gradient-dark-mode-app-template.avif",
     },
     {
       id: 6,
-      url: "",
+      url: "/home/photo.avif",
     },
     {
       id: 7,
-      url: "",
+      url: "/home/set-mobile-screens-with-ui-applications-including-music-player-photos.avif",
     },
     {
       id: 8,
-      url: "",
+      url: "/home/exercise-tracker-smartphone-interface.avif",
     },
   ];
 
@@ -123,11 +123,7 @@ const MobileAppSection: React.FC = () => {
       observer.observe(sectionRef.current);
     }
 
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-    };
+    return () => observer.disconnect();
   }, []);
 
   // Auto-scroll with speed control (normal direction)
@@ -156,7 +152,7 @@ const MobileAppSection: React.FC = () => {
     return () => {
       if (animationRef.current) cancelAnimationFrame(animationRef.current);
     };
-  }, [isHovering, isMobile, isVisible]);
+  }, [isHovering, isMobile, isVisible, appScreens1.length]);
 
   // Auto-scroll with speed control (reverse direction) - only on desktop
   useEffect(() => {
@@ -186,15 +182,16 @@ const MobileAppSection: React.FC = () => {
       if (animationRefReverse.current)
         cancelAnimationFrame(animationRefReverse.current);
     };
-  }, [isHovering, isMobile, isVisible]);
+  }, [isHovering, isMobile, isVisible, appScreens2.length]);
 
   // Feature rotation
   useEffect(() => {
+    if (!isVisible) return;
     const interval = setInterval(() => {
       setCurrentFeatureIndex((prev) => (prev + 1) % appFeatures.length);
     }, 5000);
     return () => clearInterval(interval);
-  }, [appFeatures.length]);
+  }, [appFeatures.length, isVisible]);
 
   const currentFeature = appFeatures[currentFeatureIndex];
 
@@ -217,7 +214,7 @@ const MobileAppSection: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-black overflow-hidden py-12 lg:py-0 lg:h-[75vh]"
+      className="relative bg-black overflow-hidden py-12 lg:min-h-[75vh]"
     >
       <div className="container mx-auto px-4 lg:px-6">
         <div className="flex flex-col lg:flex-row items-center justify-center">
@@ -342,9 +339,11 @@ const MobileAppSection: React.FC = () => {
                             alt={`App screen ${screen.id}`}
                             className="w-full h-full object-cover"
                             loading="lazy"
+                            decoding="async"
                             onError={(e) => {
+                              e.currentTarget.onerror = null;
                               e.currentTarget.src =
-                                "";
+                                "/home/gradient-ui-ux-elements.avif";
                             }}
                           />
                         </div>
@@ -381,9 +380,11 @@ const MobileAppSection: React.FC = () => {
                               alt={`App screen ${screen.id}`}
                               className="w-full h-full object-cover"
                               loading="lazy"
+                              decoding="async"
                               onError={(e) => {
+                                e.currentTarget.onerror = null;
                                 e.currentTarget.src =
-                                  "";
+                                  "/home/gradient-ui-ux-elements.avif";
                               }}
                             />
                           </div>

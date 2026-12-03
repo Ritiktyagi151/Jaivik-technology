@@ -505,7 +505,9 @@ const AnimatedPrivacyPolicy: React.FC = () => {
                   <h4 className="font-bold text-gray-900 text-lg mb-1">
                     Email Us
                   </h4>
-                  <p className="text-gray-600 text-lg"></p>
+                  <a href="mailto:info@jaiviktechnology.com" className="text-gray-600 text-lg break-all hover:underline">
+                    info@jaiviktechnology.com
+                  </a>
                 </div>
               </div>
 

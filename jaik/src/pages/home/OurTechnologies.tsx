@@ -6,6 +6,7 @@ import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { cachedGet } from "@/lib/clientApiCache";
 import "../../styles/technology.css"; 
 import Link from "next/link";
+import type { Swiper as SwiperType } from "swiper";
 
 // ✅ API configuration (Blog logic ki tarah)
 const API_URL = `${process.env.NEXT_PUBLIC_API_URL || ""}/technologies`;
@@ -25,7 +26,14 @@ interface TechnologyCardProps {
 const TechnologyCard: React.FC<TechnologyCardProps> = ({ tech }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const hoverImageRef = useRef<HTMLImageElement>(null);
-  const [bottom, setBottom] = useState(0);
+  const bottomRef = useRef(0);
+  const animationRef = useRef<number | null>(null);
+  const setBottom = (value: number) => {
+    bottomRef.current = value;
+    if (hoverImageRef.current) {
+      hoverImageRef.current.style.transform = `translateY(${-value}px)`;
+    }
+  };
 
   const getImageScrollHeight = (): number => {
     if (!containerRef.current || !hoverImageRef.current) return 0;
@@ -35,15 +43,16 @@ const TechnologyCard: React.FC<TechnologyCardProps> = ({ tech }) => {
   };
 
   const animateTo = (start: number, end: number, duration: number) => {
+    if (animationRef.current !== null) cancelAnimationFrame(animationRef.current);
     const startTime = performance.now();
     const step = (currentTime: number) => {
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
       const value = start + (end - start) * progress;
       setBottom(value);
-      if (progress < 1) requestAnimationFrame(step);
+      if (progress < 1) animationRef.current = requestAnimationFrame(step);
     };
-    requestAnimationFrame(step);
+    animationRef.current = requestAnimationFrame(step);
   };
 
   const handleHoverStart = () => {
@@ -53,7 +62,7 @@ const TechnologyCard: React.FC<TechnologyCardProps> = ({ tech }) => {
   };
 
   const handleHoverEnd = () => {
-    animateTo(bottom, getImageScrollHeight(), 500);
+    animateTo(bottomRef.current, getImageScrollHeight(), 500);
   };
 
   useEffect(() => {
@@ -64,6 +73,7 @@ const TechnologyCard: React.FC<TechnologyCardProps> = ({ tech }) => {
     return () => {
       window.removeEventListener("resize", handleResize);
       clearTimeout(timer);
+      if (animationRef.current !== null) cancelAnimationFrame(animationRef.current);
     };
   }, []);
 
@@ -76,13 +86,15 @@ const TechnologyCard: React.FC<TechnologyCardProps> = ({ tech }) => {
         onMouseLeave={handleHoverEnd}
       >
         <a href={tech.link}>
-          <img src={tech.mainImage} alt={tech.name} className="image main-image" />
+          <img src={tech.mainImage} alt={tech.name} className="image main-image" loading="lazy" decoding="async" />
           <img
             ref={hoverImageRef}
             src={tech.hoverImage}
             alt={tech.name}
             className="image hover-image"
-            style={{ bottom: `${bottom}px`, position: "absolute" }}
+            loading="lazy"
+            decoding="async"
+            style={{ bottom: 0, position: "absolute" }}
             onLoad={() => setBottom(getImageScrollHeight())}
           />
         </a>
@@ -92,7 +104,7 @@ const TechnologyCard: React.FC<TechnologyCardProps> = ({ tech }) => {
 };
 
 const TechnologySlider: React.FC = () => {
-  const swiperRef = useRef<any>(null);
+  const swiperRef = useRef<{ swiper: SwiperType } | null>(null);
   const [technologiesList, setTechnologiesList] = useState<Technology[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -113,18 +125,6 @@ const TechnologySlider: React.FC = () => {
     };
     fetchTech();
   }, []);
-
-  // Preload images effect (Updated for API data)
-  useEffect(() => {
-    if (technologiesList.length > 0) {
-      technologiesList.forEach((tech) => {
-        const img = new Image();
-        img.src = tech.mainImage;
-        const hoverImg = new Image();
-        hoverImg.src = tech.hoverImage;
-      });
-    }
-  }, [technologiesList]);
 
   if (loading && technologiesList.length === 0) {
     return <div className="text-center py-20 text-white animate-pulse">Loading Technologies...</div>;
