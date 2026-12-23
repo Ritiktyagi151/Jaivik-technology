@@ -1,13 +1,15 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { Music, Pause } from "lucide-react";
 import styles from "./ChristmasLights.module.css";
 
 export default function ChristmasLights({ footer = false }: { footer?: boolean }) {
   if (usePathname() !== "/") return null;
 
   return (
-    <div aria-hidden="true" className={`${styles.strand} ${footer ? styles.footer : ""}`}>
+    <div className={`${styles.strand} ${footer ? styles.footer : ""}`}>
       {Array.from({ length: 8 }, (_, index) => (
         <span key={index}>
           <i />
@@ -16,7 +18,8 @@ export default function ChristmasLights({ footer = false }: { footer?: boolean }
         </span>
       ))}
       {!footer && (
-        <svg className={styles.santa} viewBox="0 0 76 70" focusable="false">
+        <SantaMusic>
+        <svg aria-hidden="true" viewBox="0 0 76 70" focusable="false">
           <defs>
             <radialGradient id="santaRed" cx=".35" cy=".25" r=".8">
               <stop stopColor="#ff6655" />
@@ -49,7 +52,59 @@ export default function ChristmasLights({ footer = false }: { footer?: boolean }
             <circle cx="56" cy="14" r="6" />
           </g>
         </svg>
+        </SantaMusic>
       )}
     </div>
+  );
+}
+
+function SantaMusic({ children }: { children: React.ReactNode }) {
+  const audio = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const player = audio.current;
+    if (!player) return;
+    player.volume = 0.35;
+    // Keep the Santa button available if the browser requires a user gesture.
+    void player.play().catch(() => {});
+    return () => player.pause();
+  }, []);
+
+  useEffect(() => {
+    const player = audio.current;
+    if (!player || !playing) return;
+    const timer = window.setTimeout(() => {
+      player.pause();
+      player.currentTime = 0;
+    }, Math.max(0, 30 - player.currentTime) * 1000);
+    return () => window.clearTimeout(timer);
+  }, [playing]);
+
+  if (failed) return <div className={styles.santa}>{children}</div>;
+
+  const label = playing ? "Pause Christmas music" : "Play Christmas music";
+  return (
+    <>
+      <audio ref={audio} src="/audio/christmas-tune.mp3"
+        onEnded={() => setPlaying(false)}
+        onWaiting={() => setPlaying(false)}
+        onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
+        onError={() => setFailed(true)} />
+      <button type="button" className={styles.santa} title={label} aria-label={label}
+        onClick={() => {
+          const player = audio.current;
+          if (!player) return;
+          if (!player.paused) return player.pause();
+          player.volume = 0.35;
+          player.play().catch(() => setPlaying(false));
+        }}>
+        {children}
+        <strong className={styles.badge} aria-hidden="true">
+          {playing ? <Pause size={13} /> : <Music size={13} />}
+        </strong>
+      </button>
+    </>
   );
 }
