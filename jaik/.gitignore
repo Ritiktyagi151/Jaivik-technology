@@ -30,3 +30,6 @@ out/
 .env.development
 .env.production
 .env.local
+
+.env.example
+.env.local.example

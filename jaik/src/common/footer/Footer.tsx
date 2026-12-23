@@ -1,4 +1,5 @@
 "use client";
+import ChristmasLights from "../navbar/ChristmasLights";
 import React, { useEffect, useState } from "react";
 import {
   FaFacebookF,
@@ -85,6 +86,7 @@ const Footer = () => {
 
   return (
     <footer className="relative isolate overflow-hidden bg-main-primary pt-12 px-4 md:px-12 lg:pt-12 lg:px-[28px]">
+      <ChristmasLights footer />
 
       <div
         aria-hidden="true"

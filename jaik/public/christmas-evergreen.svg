@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 50">
+  <defs>
+    <linearGradient id="velvet" x2="0" y2="1">
+      <stop stop-color="#ff7372"/>
+      <stop offset=".35" stop-color="#df1432"/>
+      <stop offset=".75" stop-color="#950528"/>
+      <stop offset="1" stop-color="#ed3041"/>
+    </linearGradient>
+    <radialGradient id="berry" cx=".3" cy=".25" r=".8">
+      <stop stop-color="#fff1d1"/>
+      <stop offset=".3" stop-color="#ff3d46"/>
+      <stop offset="1" stop-color="#980622"/>
+    </radialGradient>
+    <g id="sprig" fill="none" stroke-linecap="round">
+      <path stroke="#07392d" stroke-width="3" d="M0 0Q21 5 44 0M4 0L18 -7M8 1L23 9M15 2L29 -6M20 2L35 8M26 1L39 -5"/>
+      <path stroke="#248354" stroke-width="2" d="M2 0L14 7M5 0L19 -5M13 1L26 8M16 2L29 -4M22 2L36 6M28 1L41 -3M30 1L45 3"/>
+      <path stroke="#86c88a" d="M9 1L21 -3M19 2L32 5M23 1L37 -2M34 1L46 0"/>
+    </g>
+    <g id="side">
+      <use xlink:href="#sprig" transform="translate(0 6) rotate(5)"/>
+      <use xlink:href="#sprig" transform="translate(29 7) rotate(-6)"/>
+      <use xlink:href="#sprig" transform="translate(100 9) rotate(159)"/>
+      <use xlink:href="#sprig" transform="translate(91 9) rotate(185)"/>
+      <use xlink:href="#sprig" transform="translate(53 5) rotate(164)"/>
+      <g fill="url(#berry)">
+        <circle cx="42" cy="9" r="4"/>
+        <circle cx="50" cy="10" r="4.5"/>
+        <circle cx="45" cy="16" r="4"/>
+      </g>
+      <path fill="url(#velvet)" stroke="#ffcc74" stroke-width=".8" d="M100 15Q93 35 77 43L80 32L70 30Q87 24 94 12Z"/>
+      <path fill="url(#velvet)" stroke="#ffce74" stroke-width=".9" d="M101 13Q74 -11 74 12T101 17Z"/>
+      <path fill="#84072a" d="M97 16Q77 10 78 20Q81 25 97 16"/>
+    </g>
+  </defs>
+  <use xlink:href="#side"/>
+  <use xlink:href="#side" transform="translate(200 0) scale(-1 1)"/>
+  <rect x="94" y="9" width="12" height="13" rx="4" fill="url(#velvet)" stroke="#ffda85"/>
+</svg>

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import ChristmasLights from "./ChristmasLights";
 import { Menu as MenuIcon } from "lucide-react";
 import BookingPillButton from "@/components/buttons/BookingPillButton";
 
@@ -270,6 +271,7 @@ const Navbar: React.FC = () => {
       {/* Mobile Header - Sticky */}
       {!isDesktop && (
       <div className="mobile-sticky-header">
+        <ChristmasLights />
         <div className="flex justify-between items-center py-2 px-4">
           <Link href="/" className="w-24 h-8">
             <img

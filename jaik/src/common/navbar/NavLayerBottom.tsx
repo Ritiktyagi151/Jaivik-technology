@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ChristmasLights from "./ChristmasLights";
 import {
   digitalMarketingItems,
   filmProductionItems,
@@ -63,6 +64,7 @@ const NavLayerBottom: React.FC<{
             : undefined
         }
       >
+        <ChristmasLights />
         <div className="laptop-view flex w-full items-center justify-between gap-3 px-3 py-2 xl:px-4">
           {/* Left - Logo + Menus */}
           <div className="main-menu flex min-w-0 flex-1 items-center gap-2">
