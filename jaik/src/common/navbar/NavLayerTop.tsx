@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FaFacebookF, FaInstagram, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaWhatsapp, FaYoutube } from "react-icons/fa";
 import { navlinks } from "../../configs/navConfigs";
 import NavLink from "./NavLink";
 import { sendExternalLead } from "@/lib/externalLead";
@@ -212,25 +211,16 @@ const NavLayerTop = () => {
               </button>
               <a
                 className="text-white px-2.5 py-1 text-sm hover:text-red-500"
-                href="https://www.facebook.com/jaikviktechnology"
+                href="https://www.facebook.com/jaiviktechnology"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Jaivik Technology on Facebook"
               >
                 <FaFacebookF aria-hidden="true" />
               </a>
-             <a
-             className="text-white px-2.5 py-1 text-sm hover:text-red-500"
-             href="https://twitter.com/jaikvik"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Jaivik Technology on X"
-             >
-              <FaXTwitter aria-hidden="true" />
-              </a>
               <a
                 className="text-white px-2.5 py-1 text-sm hover:text-red-500"
-                href="https://www.instagram.com/jaikviktechnology/"
+                href="https://www.instagram.com/jaiviktechnology"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Jaivik Technology on Instagram"
@@ -239,12 +229,21 @@ const NavLayerTop = () => {
               </a>
               <a
                 className="text-white px-2.5 py-1 text-sm hover:text-red-500"
-                href="https://www.linkedin.com/company/jaikviktechnology/"
+                href="https://www.linkedin.com/company/jaivik-technology-india-pvt-ltd"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Jaivik Technology on LinkedIn"
               >
                 <FaLinkedinIn aria-hidden="true" />
+              </a>
+              <a
+                className="text-white px-2.5 py-1 text-sm hover:text-red-500"
+                href="https://www.youtube.com/@JaivikTechnologyIndiaPvtLtd"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Jaivik Technology on YouTube"
+              >
+                <FaYoutube aria-hidden="true" />
               </a>
               <button
                 type="button"

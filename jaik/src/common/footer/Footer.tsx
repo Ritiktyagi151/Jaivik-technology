@@ -11,9 +11,10 @@ import {
   FaPhone,  
   FaGlobe,
 } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
 import Link from "next/link";
 import { cachedGet } from "@/lib/clientApiCache";
+
+import { SOCIAL_LINKS } from "@/configs/socialLinks";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
 const API_URL = `${API_BASE}/footer`;
@@ -78,7 +79,6 @@ const Footer = () => {
     const p = platform.toLowerCase();
     if (p.includes("facebook")) return <FaFacebookF />;
     if (p.includes("instagram")) return <FaInstagram />;
-    if (p.includes("twitter") || p.includes("x")) return <FaXTwitter />;
     if (p.includes("youtube")) return <FaYoutube />;
     if (p.includes("linkedin")) return <FaLinkedinIn />;
     return <FaGlobe />;
@@ -115,7 +115,7 @@ const Footer = () => {
         {/* Row 1: Description & Socials — full width */}
         <div>
           <div className="flex gap-6 mb-4">
-            {Object.entries(data.socials || {}).map(([platform, url]) =>
+            {Object.entries(SOCIAL_LINKS).map(([platform, url]) =>
               url && (
                 <Link key={platform} href={url} target="_blank" rel="noopener noreferrer">
                   <span className="text-white text-xl hover:text-main-red transition-all">
@@ -219,7 +219,7 @@ const Footer = () => {
         {/* Section 1: Description & Socials */}
         <div>
           <div className="flex gap-6 mb-4">
-            {Object.entries(data.socials || {}).map(([platform, url]) =>
+            {Object.entries(SOCIAL_LINKS).map(([platform, url]) =>
               url && (
                 <Link key={platform} href={url} target="_blank" rel="noopener noreferrer">
                   <span className="text-white text-xl hover:text-main-red transition-all">

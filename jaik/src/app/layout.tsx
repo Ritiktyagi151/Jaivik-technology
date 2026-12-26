@@ -66,11 +66,10 @@ const localBusinessSchema = {
         areaServed: "IN",
       },
       sameAs: [
-        "https://www.facebook.com/jaikviktechnology",
-        "https://www.instagram.com/jaikviktechnology/",
-        "https://twitter.com/jaikvik",
-        "https://www.youtube.com/@jaikviktechnology",
-        "https://www.linkedin.com/company/jaikviktechnology/",
+        "https://www.facebook.com/jaiviktechnology",
+        "https://www.instagram.com/jaiviktechnology",
+        "https://www.youtube.com/@JaivikTechnologyIndiaPvtLtd",
+        "https://www.linkedin.com/company/jaivik-technology-india-pvt-ltd",
       ],
       openingHoursSpecification: [
         {
@@ -102,11 +101,10 @@ const organizationSchema = {
   description:
     "Jaivik Technology offers digital marketing, SEO services, web and mobile app development, ERP, CRM, and more. Trusted tech partner for business growth.",
   sameAs: [
-    "https://www.facebook.com/jaikviktechnology",
-    "https://www.instagram.com/jaikviktechnology/",
-    "https://twitter.com/jaikvik",
-    "https://www.youtube.com/@jaikviktechnology",
-    "https://www.linkedin.com/company/jaikviktechnology/",
+    "https://www.facebook.com/jaiviktechnology",
+    "https://www.instagram.com/jaiviktechnology",
+    "https://www.youtube.com/@JaivikTechnologyIndiaPvtLtd",
+    "https://www.linkedin.com/company/jaivik-technology-india-pvt-ltd",
   ],
 };
 

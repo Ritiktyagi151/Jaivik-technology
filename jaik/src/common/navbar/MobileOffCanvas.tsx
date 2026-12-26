@@ -1,8 +1,8 @@
 "use client";
+import { SOCIAL_LINKS } from "@/configs/socialLinks";
 
 import Link from "next/link";
-import { FaFacebookF, FaInstagram } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
+import { FaFacebookF, FaInstagram, FaYoutube, FaLinkedinIn } from "react-icons/fa";
 import {
   digitalMarketingItems,
   filmProductionItems,
@@ -226,21 +226,27 @@ const MobileOffCanvas = ({
               {[
                 {
                   label: "Facebook",
-                  href: "",
+                  href: SOCIAL_LINKS.facebook,
                   className: "bg-blue-600 hover:bg-blue-700",
                   icon: <FaFacebookF aria-hidden="true" />,
                 },
                 {
-                  label: "X",
-                  href: "",
-                  className: "bg-neutral-800 hover:bg-neutral-700",
-                  icon: <FaXTwitter aria-hidden="true" />,
-                },
-                {
                   label: "Instagram",
-                  href: "",
+                  href: SOCIAL_LINKS.instagram,
                   className: "bg-pink-500 hover:bg-pink-600",
                   icon: <FaInstagram aria-hidden="true" />,
+                },
+                {
+                  label: "YouTube",
+                  href: SOCIAL_LINKS.youtube,
+                  className: "bg-red-600 hover:bg-red-700",
+                  icon: <FaYoutube aria-hidden="true" />,
+                },
+                {
+                  label: "LinkedIn",
+                  href: SOCIAL_LINKS.linkedin,
+                  className: "bg-blue-700 hover:bg-blue-800",
+                  icon: <FaLinkedinIn aria-hidden="true" />,
                 },
               ].map((social) => (
                 <li key={social.label}>
